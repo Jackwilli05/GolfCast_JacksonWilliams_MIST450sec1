@@ -1,0 +1,70 @@
+@model IEnumerable<GolfCast_JacksonWilliams_MIST450sec1.Models.GolfCourse>
+
+@{
+    ViewData["Title"] = "Golf Courses";
+}
+
+<h1>Golf Courses</h1>
+
+<p>
+    Explore public, private, and resort golf courses throughout
+    West Virginia, the Pittsburgh area, and the Washington DC
+    metropolitan area.
+</p>>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Golf Course</a>
+</p>
+
+<form asp-action="Index" method="get">
+    <div class="input-group mb-3">
+        <input type="text" name="searchString"
+               value="@ViewBag.SearchString"
+               class="form-control"
+               placeholder="Search by name, location, or course type" />
+
+        <button type="submit" class="btn btn-primary">Search</button>
+
+        <a asp-action="Index" class="btn btn-secondary">Clear</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Course Name</th>
+            <th>Location</th>
+            <th>Course Type</th>
+            <th>Holes</th>
+            <th>Par</th>
+            <th>Green Fee</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@course.CourseId">
+                        @course.Name
+                    </a>
+                </td>
+                <td>@course.Location</td>
+                <td>@course.CourseType</td>
+                <td>@course.Holes</td>
+                <td>@course.Par</td>
+                <td>
+                    @(course.GreenFee?.ToString("C") ?? "Contact Course")
+                </td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@course.CourseId">Edit</a> |
+                    <a asp-action="Delete"
+                       asp-route-id="@course.CourseId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>

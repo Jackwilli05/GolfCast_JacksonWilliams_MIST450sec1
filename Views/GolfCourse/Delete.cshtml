@@ -1,0 +1,41 @@
+@model GolfCast_JacksonWilliams_MIST450sec1.Models.GolfCourse
+
+@{
+    ViewData["Title"] = "Delete Golf Course";
+}
+
+<h1>Delete Golf Course</h1>
+
+<h4>Are you sure you want to delete this golf course?</h4>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Course Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+
+    <dt class="col-sm-3">Location</dt>
+    <dd class="col-sm-9">@Model.Location</dd>
+
+    <dt class="col-sm-3">Course Type</dt>
+    <dd class="col-sm-9">@Model.CourseType</dd>
+
+    <dt class="col-sm-3">Holes</dt>
+    <dd class="col-sm-9">@Model.Holes</dd>
+
+    <dt class="col-sm-3">Par</dt>
+    <dd class="col-sm-9">@Model.Par</dd>
+
+    <dt class="col-sm-3">Green Fee</dt>
+    <dd class="col-sm-9">
+        @(Model.GreenFee?.ToString("C") ?? "Contact Course")
+    </dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.CourseId" method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>

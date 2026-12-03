@@ -1,0 +1,111 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold text-success">Welcome to GolfCast</h1>
+
+    <p class="lead">
+        Find your next golf course. Plan your next round.
+    </p>
+
+    <p>
+        GolfCast combines a regional golf course directory with live
+        NOAA weather forecasts to help golfers make informed decisions
+        about where and when to play.
+    </p>
+
+    <a asp-controller="GolfCourse" asp-action="Index"
+       class="btn btn-success btn-lg m-2">
+        Explore Golf Courses
+    </a>
+
+    <a asp-controller="Recommendation" asp-action="Index"
+       class="btn btn-outline-success btn-lg m-2">
+        View Golf Recommendations
+    </a>
+</div>
+
+<hr />
+
+<div class="row text-center mt-5 mb-5">
+
+    <div class="col-md-4">
+        <h3>Explore Golf Courses</h3>
+        <p>
+            Discover public, private, and resort golf courses
+            throughout West Virginia, Pittsburgh, and the
+            Washington DC metropolitan area.
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h3>Live Weather Forecasts</h3>
+        <p>
+            Access up-to-date regional weather forecasts from
+            NOAA, including temperatures, wind conditions,
+            and precipitation probabilities.
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h3>Smart Recommendations</h3>
+        <p>
+            Receive weather-based golf ratings, planning advice,
+            and relevant product and service recommendations.
+        </p>
+    </div>
+
+</div>
+
+<hr />
+
+<div class="text-center mt-4">
+    <h3>Featured Regions</h3>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4>Morgantown, WV</h4>
+                    <a asp-controller="Recommendation"
+                       asp-action="Index"
+                       asp-route-city="Morgantown"
+                       class="btn btn-outline-success">
+                        View Forecast
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4>Pittsburgh, PA</h4>
+                    <a asp-controller="Recommendation"
+                       asp-action="Index"
+                       asp-route-city="Pittsburgh"
+                       class="btn btn-outline-success">
+                        View Forecast
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4>Washington, DC</h4>
+                    <a asp-controller="Recommendation"
+                       asp-action="Index"
+                       asp-route-city="Washington DC"
+                       class="btn btn-outline-success">
+                        View Forecast
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

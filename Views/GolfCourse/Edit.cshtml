@@ -1,0 +1,73 @@
+@model GolfCast_JacksonWilliams_MIST450sec1.Models.GolfCourse
+
+@{
+    ViewData["Title"] = "Edit Golf Course";
+}
+
+<h1>Edit Golf Course</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" asp-route-id="@Model.CourseId" method="post">
+
+            <input type="hidden" asp-for="CourseId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Location"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CourseType"></label>
+                <select asp-for="CourseType" class="form-control">
+                    <option value="">Select Course Type</option>
+                    <option value="Public">Public</option>
+                    <option value="Private">Private</option>
+                    <option value="Resort">Resort</option>
+                    <option value="Semi-Private">Semi-Private</option>
+                </select>
+                <span asp-validation-for="CourseType" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Holes"></label>
+                <input asp-for="Holes" class="form-control" />
+                <span asp-validation-for="Holes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Par"></label>
+                <input asp-for="Par" class="form-control" />
+                <span asp-validation-for="Par" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="GreenFee"></label>
+                <input asp-for="GreenFee" class="form-control" />
+                <span asp-validation-for="GreenFee" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+
+        </form>
+    </div>
+</div>
